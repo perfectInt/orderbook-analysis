@@ -1,0 +1,11 @@
+# Python 3.12. Требуется JDK 21: Spark 4.3 запускает JVM с
+# --add-modules=jdk.incubator.vector (в урезанных jlink-runtime его нет).
+# На Linux (DataSphere) JDK 21 ставится пакетом install-jdk;
+# на Windows нужна установленная JDK 21 (JAVA_HOME).
+duckdb>=1.1
+pyspark==4.3.0
+pyarrow>=15
+pandas>=2,<3
+numpy>=1.26
+matplotlib>=3.8
+install-jdk>=1.1

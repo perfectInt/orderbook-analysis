@@ -1,0 +1,19 @@
+# Задание DataSphere: обучение на gold-датасете из S3-коннектора.
+# Подставьте ID S3-коннектора (создаётся в DataSphere: Ресурсы -> Коннекторы -> S3).
+# Подробная инструкция — в README, раздел «Запуск в Yandex DataSphere».
+
+name: orderbook-ml-train
+desc: Spark ML training on MOEX order book features (6 futures)
+
+cmd: python scripts/cloud_job.py --data ${S3_DATA}/gold/features --out ${S3_DATA}/artifacts --eda
+
+env:
+  python: auto
+  vars:
+    - DRIVER_MEMORY: 24g
+
+s3-mounts:
+  - bt1fdqtb3j2265tlm3lq: S3_DATA
+
+# c1.8 = 8 vCPU / 32 ГБ. Для дешёвого smoke-прогона можно c1.4 и DRIVER_MEMORY 12g.
+cloud-instance-type: c1.8

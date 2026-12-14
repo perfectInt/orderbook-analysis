@@ -1,0 +1,21 @@
+# Данные и артефакты не коммитим: они воспроизводятся пайплайном.
+data/parquet/
+artifacts/
+.secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.spark-tmp/
+.jdk/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
